@@ -1,0 +1,39 @@
+{{- /* Markdown image hook.
+  - Alt text is mandatory: the build fails without it.
+  - Images in the page bundle are resized and served as WebP with a srcset
+    (never upscaled). Remote images are refused (no third-party requests).
+  TODO: Mermaid/D2 diagrams arrive pre-rendered as SVG; SVGs are passed through
+  unprocessed below. No render-codeblock-mermaid hook yet. */ -}}
+{{- $alt := .PlainText | default .Text }}
+{{- if not $alt }}
+  {{- errorf "Image %q in %s has no alt text" .Destination .Page.File.Path }}
+{{- end }}
+{{- $u := urls.Parse .Destination }}
+{{- if $u.IsAbs }}
+  {{- errorf "Remote image %q in %s is not allowed (no third-party requests); put it in the page bundle" .Destination .Page.File.Path }}
+{{- end }}
+{{- $img := .Page.Resources.Get $u.Path }}
+{{- if not $img }}
+  {{- errorf "Image %q not found in the page bundle of %s" .Destination .Page.File.Path }}
+{{- end }}
+{{- if .IsBlock }}<figure>{{ end }}
+{{- if eq $img.MediaType.SubType "svg" }}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy">
+{{- else }}
+  {{- $widths := slice 480 800 1200 }}
+  {{- $srcset := slice }}
+  {{- $largest := "" }}
+  {{- range $widths }}
+    {{- if le . $img.Width }}
+      {{- $r := $img.Resize (printf "%dx webp" .) }}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+      {{- $largest = $r }}
+    {{- end }}
+  {{- end }}
+  {{- if not $largest }}
+    {{- $largest = $img.Resize (printf "%dx webp" $img.Width) }}
+    {{- $srcset = slice (printf "%s %dw" $largest.RelPermalink $largest.Width) }}
+  {{- end }}
+  <img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 42rem) 100vw, 42rem" width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end }}
+{{- if .IsBlock }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}

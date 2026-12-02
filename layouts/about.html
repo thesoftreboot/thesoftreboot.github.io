@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="about">
+  {{ partial "avatar.html" (dict "src" "images/gaufre-wink.png" "w" 240 "alt" "Gaufre, the blog's waffle mascot, winking" "class" "about-art") }}
+  <h1>{{ .Title }}</h1>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

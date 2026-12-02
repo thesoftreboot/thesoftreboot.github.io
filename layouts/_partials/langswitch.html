@@ -1,0 +1,15 @@
+{{- /* Links the current page to its translation; falls back to the other
+       language's home page when no translation exists. */ -}}
+{{- $page := . }}
+<span class="lang" aria-label="{{ i18n "language" }}">
+{{- range hugo.Sites }}
+  {{- $l := .Language }}
+  {{- if eq $l.Name $page.Language.Name }}
+  <span class="lang-current" aria-current="true">{{ $l.Name | upper }}</span>
+  {{- else }}
+    {{- $target := .Home.RelPermalink }}
+    {{- range $page.Translations }}{{ if eq .Language.Name $l.Name }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+  <a href="{{ $target }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}" title="{{ $l.Label }}">{{ $l.Name | upper }}</a>
+  {{- end }}
+{{- end }}
+</span>

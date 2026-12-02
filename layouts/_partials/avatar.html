@@ -1,0 +1,7 @@
+{{- /* Context: dict "src" (assets path) "w" (display width) "alt" "class" */ -}}
+{{- with resources.Get .src }}
+  {{- $w := $.w | default 160 }}
+  {{- $1x := .Resize (printf "%dx webp" $w) }}
+  {{- $2x := .Resize (printf "%dx webp" (math.Min (mul $w 2) .Width | int)) }}
+<img class="{{ $.class }}" src="{{ $1x.RelPermalink }}" srcset="{{ $1x.RelPermalink }} 1x, {{ $2x.RelPermalink }} 2x" width="{{ $1x.Width }}" height="{{ $1x.Height }}" alt="{{ $.alt }}">
+{{- end }}

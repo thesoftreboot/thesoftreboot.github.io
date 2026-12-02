@@ -1,0 +1,81 @@
+baseURL = "https://thesoftreboot.github.io/"
+title = "The Soft Reboot"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+# Privacy: no analytics, no comments, no third-party requests.
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.x]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.youtube]
+    disable = true
+
+[services.rss]
+  limit = 20
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+[markup.highlight]
+  noClasses = false
+# TODO: Mermaid/D2 diagrams will be pre-rendered to SVG (phase 2+); no
+# render-codeblock-mermaid hook and no client-side JavaScript for now.
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 82
+
+[params]
+  description = "Notes from a career reboot: lessons on tech, people and management."
+  author = "The Soft Reboot"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+    title = "The Soft Reboot"
+    [languages.en.params]
+      description = "Notes from a career reboot: lessons on tech, people and management."
+    [[languages.en.menus.main]]
+      name = "Posts"
+      pageRef = "/posts"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/about"
+      weight = 2
+
+  [languages.nl]
+    label = "Nederlands"
+    locale = "nl"
+    weight = 2
+    title = "The Soft Reboot"
+    [languages.nl.params]
+      description = "Notities van een carrièreherstart: lessen over technologie, mensen en management."
+    [[languages.nl.menus.main]]
+      name = "Berichten"
+      pageRef = "/posts"
+      weight = 1
+    [[languages.nl.menus.main]]
+      name = "Over"
+      pageRef = "/about"
+      weight = 2

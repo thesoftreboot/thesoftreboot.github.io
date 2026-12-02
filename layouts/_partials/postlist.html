@@ -1,0 +1,9 @@
+<ul class="postlist">
+{{- range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+    {{- with .Description | default .Summary }}<p>{{ . | plainify | truncate 180 }}</p>{{ end }}
+  </li>
+{{- end }}
+</ul>

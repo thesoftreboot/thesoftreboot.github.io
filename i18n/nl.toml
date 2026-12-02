@@ -1,0 +1,7 @@
+recentPosts = "Recente berichten"
+noPosts = "Nog geen berichten. Het eerste is onderweg."
+readingTime = "{{ .Count }} min lezen"
+skip = "Naar de inhoud"
+language = "Taal"
+rss = "RSS-feed"
+allPosts = "Alle berichten"

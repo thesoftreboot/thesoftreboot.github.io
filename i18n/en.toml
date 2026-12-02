@@ -1,0 +1,7 @@
+recentPosts = "Recent posts"
+noPosts = "No posts yet. The first one is on its way."
+readingTime = "{{ .Count }} min read"
+skip = "Skip to content"
+language = "Language"
+rss = "RSS feed"
+allPosts = "All posts"

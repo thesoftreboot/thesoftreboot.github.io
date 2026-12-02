@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="intro">
+  {{ partial "avatar.html" (dict "src" "images/avatar-460.png" "w" 120 "alt" "Gaufre, a smiling waffle with a power button" "class" "avatar") }}
+  <div>
+    <h1>{{ site.Title }}</h1>
+    {{ with .Content }}{{ . }}{{ else }}<p>{{ site.Params.description }}</p>{{ end }}
+  </div>
+</section>
+<h2>{{ i18n "recentPosts" }}</h2>
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ if $posts }}
+  {{ partial "postlist.html" (first 10 $posts.ByDate.Reverse) }}
+  {{ if gt (len $posts) 10 }}<p><a href="{{ "posts/" | relLangURL }}">{{ i18n "allPosts" }} →</a></p>{{ end }}
+{{ else }}
+  <p class="muted">{{ i18n "noPosts" }}</p>
+{{ end }}
+{{ end }}

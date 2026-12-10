@@ -44,7 +44,7 @@ disableKinds = ["taxonomy", "term"]
     quality = 82
 
 [params]
-  description = "Notes from a career reboot: lessons on tech, people and management."
+  description = "Notes from a career reboot: lessons on AI, systems engineering and security engineering."
   author = "The Soft Reboot"
 
 [languages]
@@ -54,7 +54,7 @@ disableKinds = ["taxonomy", "term"]
     weight = 1
     title = "The Soft Reboot"
     [languages.en.params]
-      description = "Notes from a career reboot: lessons on tech, people and management."
+      description = "Notes from a career reboot: lessons on AI, systems engineering and security engineering."
     [[languages.en.menus.main]]
       name = "Posts"
       pageRef = "/posts"
@@ -70,12 +70,28 @@ disableKinds = ["taxonomy", "term"]
     weight = 2
     title = "The Soft Reboot"
     [languages.nl.params]
-      description = "Notities van een carrièreherstart: lessen over technologie, mensen en management."
+      description = "Notities van een carrièreherstart: lessen over AI, systems engineering en security engineering."
     [[languages.nl.menus.main]]
       name = "Berichten"
       pageRef = "/posts"
       weight = 1
     [[languages.nl.menus.main]]
       name = "Over"
+      pageRef = "/about"
+      weight = 2
+
+  [languages.fr]
+    label = "Français"
+    locale = "fr"
+    weight = 3
+    title = "The Soft Reboot"
+    [languages.fr.params]
+      description = "Notes d'un redémarrage de carrière : leçons sur l'IA, l'ingénierie système et l'ingénierie de la sécurité."
+    [[languages.fr.menus.main]]
+      name = "Articles"
+      pageRef = "/posts"
+      weight = 1
+    [[languages.fr.menus.main]]
+      name = "À propos"
       pageRef = "/about"
       weight = 2

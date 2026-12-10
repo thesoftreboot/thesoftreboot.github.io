@@ -1,0 +1,7 @@
+recentPosts = "Articles récents"
+noPosts = "Pas encore d'articles. Le premier arrive."
+readingTime = "{{ .Count }} min de lecture"
+skip = "Aller au contenu"
+language = "Langue"
+rss = "Flux RSS"
+allPosts = "Tous les articles"

@@ -1,6 +1,5 @@
 ---
 title: "The Soft Reboot"
-description: "Notes from a career reboot: lessons on tech, people and management."
+description: "Notes from a career reboot: lessons on AI, systems engineering and security engineering."
 ---
-<!-- TODO: replace with approved bio -->
-Notes from a career reboot: lessons on tech, people and management. One lesson per post.
+Notes from a career reboot: lessons on AI, systems engineering and security engineering. One lesson per post.

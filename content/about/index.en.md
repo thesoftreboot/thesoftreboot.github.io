@@ -3,10 +3,10 @@ title: "About"
 layout: about
 description: "About The Soft Reboot."
 ---
-<!-- TODO: replace with approved bio -->
+After decades in tech, many of those years inside Nasdaq-listed companies, I rebooted myself in Europe.
 
-The Soft Reboot is a set of notes from a career reboot: lessons on tech, people and management.
+I work where AI, systems engineering and security engineering meet, with Claude, Codex and the other major AI tools in daily use.
 
-After many years in IT, the author moved to Belgium and started again. This blog writes down what works, one lesson per post: the problem, how it was approached, and what came out of it.
+Here I write down what worked, one lesson per post.
 
 The waffle with the power button is Gaufre, the blog's mascot.

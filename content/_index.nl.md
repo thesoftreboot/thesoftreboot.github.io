@@ -1,6 +1,5 @@
 ---
 title: "The Soft Reboot"
-description: "Notities van een carrièreherstart: lessen over technologie, mensen en management."
+description: "Notities van een carrièreherstart: lessen over AI, systems engineering en security engineering."
 ---
-<!-- TODO: replace with approved bio -->
-Notities van een carrièreherstart: lessen over technologie, mensen en management. Eén les per bericht.
+Notities van een carrièreherstart: lessen over AI, systems engineering en security engineering. Eén les per bericht.
